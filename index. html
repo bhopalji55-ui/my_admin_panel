@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f0c29">
+<title>Admin - SANJEEV X MODZ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --g-main:linear-gradient(135deg,#00c6ff 0%,#7b2ff7 55%,#ff3cac 100%);
+  --g-green:linear-gradient(135deg,#00b09b,#96c93d);
+  --g-orange:linear-gradient(135deg,#f12711,#f5af19);
+  --g-red:linear-gradient(135deg,#ff416c,#ff4b2b);
+  --g-cyan:linear-gradient(135deg,#00f2fe,#4facfe);
+  --g-pink:linear-gradient(135deg,#f953c6,#b91d73);
+  --g-gold:linear-gradient(135deg,#f7971e,#ffd200);
+}
+body{font-family:system-ui,-apple-system,Roboto,sans-serif;font-size:14px;color:#fff;
+  background:linear-gradient(160deg,#0f0c29,#1d1650 50%,#24143a);background-attachment:fixed;
+  padding:0 12px calc(82px + env(safe-area-inset-bottom));min-height:100vh}
+.top{position:sticky;top:0;z-index:5;background:rgba(15,12,41,.92);backdrop-filter:blur(8px);
+  padding:calc(10px + env(safe-area-inset-top)) 0 10px;text-align:center}
+.top h1{font-size:17px;font-weight:800;background:linear-gradient(90deg,#00f2fe,#a18cd1,#ff6ec4,#f7971e);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#state{font-size:11px;margin-top:3px;color:#a0a5b1}
+.sec{display:none}.sec.on{display:block}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px;margin-bottom:12px}
+.card h2{font-size:14px;margin-bottom:12px;padding-left:9px;border-left:3px solid;border-image:linear-gradient(#00f2fe,#ff6ec4) 1}
+.fg{margin-bottom:12px}
+.fg label{display:block;font-size:12px;color:#b4b9c9;margin-bottom:5px;font-weight:600}
+.row{display:flex;gap:6px}
+input,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.35);color:#fff;font-size:15px;font-family:inherit}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:#00f2fe;box-shadow:0 0 0 2px rgba(0,242,254,.2)}
+input:disabled{opacity:.4}
+input[type=color]{height:44px;padding:2px}
+.mini{flex:none;width:46px;border:none;border-radius:10px;color:#fff;font-size:11px;font-weight:800;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.cp{background:var(--g-green)}.ps{background:var(--g-orange)}
+.sw{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-radius:11px;background:rgba(0,0,0,.28);margin-bottom:12px}
+.tg{position:relative;width:50px;height:27px;flex:none}
+.tg input{opacity:0;width:0;height:0}
+.tg span{position:absolute;inset:0;background:#2c3e50;border-radius:30px;transition:.25s}
+.tg span:before{content:"";position:absolute;width:21px;height:21px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.25s}
+.tg input:checked+span{background:var(--g-green)}
+.tg input:checked+span:before{transform:translateX(23px)}
+.btn{width:100%;padding:14px;border:none;border-radius:13px;color:#fff;font-size:15px;font-weight:800;letter-spacing:.3px;
+  background:var(--g-main);margin-top:6px;box-shadow:0 6px 18px rgba(123,47,247,.45);text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.btn.red{background:var(--g-red);box-shadow:0 6px 18px rgba(255,65,108,.4)}
+.btn.grn{background:var(--g-green);box-shadow:0 6px 18px rgba(0,176,155,.4)}
+.btn.org{background:var(--g-orange);box-shadow:0 6px 18px rgba(241,39,17,.4)}
+.btn.cyan{background:var(--g-cyan);box-shadow:0 6px 18px rgba(79,172,254,.45);color:#06222e;text-shadow:none}
+.btn.pink{background:var(--g-pink);box-shadow:0 6px 18px rgba(185,29,115,.45)}
+.btn:active,.sm:active,.chip:active{transform:scale(.97);opacity:.9}
+.st{display:none;margin-top:10px;padding:10px;border-radius:10px;text-align:center;font-weight:600;font-size:13px}
+.st.success{display:block;color:#38ef7d;background:rgba(56,239,125,.1);border:1px solid #38ef7d}
+.st.error{display:block;color:#ff6b6b;background:rgba(239,68,68,.1);border:1px solid #ef4444;word-break:break-word}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}
+.chip{border:none;border-radius:20px;padding:8px 14px;font-weight:800;font-size:12px;color:#fff}
+.c1{background:linear-gradient(135deg,#667eea,#764ba2)}
+.c2{background:linear-gradient(135deg,#11998e,#38ef7d)}
+.c3{background:linear-gradient(135deg,#f12711,#f5af19)}
+.c4{background:linear-gradient(135deg,#ee0979,#ff6a00)}
+.c5{background:linear-gradient(135deg,#00c6ff,#0072ff)}
+.c6{background:linear-gradient(135deg,#f953c6,#b91d73)}
+.upl{position:relative;overflow:hidden;text-align:center;padding:14px 8px;border-radius:13px;font-weight:800;font-size:14px;
+  background:var(--g-cyan);color:#06222e;box-shadow:0 6px 18px rgba(79,172,254,.45);margin-bottom:6px}
+.upl input{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;font-size:200px;cursor:pointer}
+.hint{font-size:12px;color:#8ee6ff;margin-top:5px}
+.logo-box{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+#logo_prev{width:74px;height:74px;border-radius:14px;object-fit:contain;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.15);display:none}
+.logo-ph{width:74px;height:74px;border-radius:14px;background:rgba(0,0,0,.35);border:1px dashed rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+.user{background:rgba(0,0,0,.28);border-radius:12px;padding:12px;margin-bottom:10px;border-left:3px solid #00f2fe}
+.user h4{color:#00f2fe;font-size:15px;word-break:break-all;margin-bottom:4px}
+.user p{font-size:12px;color:#b4b9c9;margin:2px 0}
+.acts{display:flex;gap:7px;margin-top:10px}
+.sm{flex:1;padding:10px 4px;border:none;border-radius:9px;font-weight:800;font-size:12px;color:#fff}
+.ed{background:var(--g-gold);color:#222}.dl{background:var(--g-red)}.rs{background:var(--g-cyan);color:#06222e}
+.frow{background:rgba(0,0,0,.28);border-radius:12px;padding:10px;margin-bottom:10px;display:flex;flex-direction:column;gap:7px;border-left:3px solid #ff6ec4}
+.frow .x{background:var(--g-red);color:#fff;border:none;border-radius:9px;padding:9px;font-weight:800}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:rgba(23,19,58,.96);border-top:1px solid rgba(255,255,255,.12);
+  padding-bottom:env(safe-area-inset-bottom);z-index:9}
+nav button{flex:1;padding:9px 2px;background:none;border:none;color:#8b90a0;font-size:11px;font-weight:700;border-top:3px solid transparent}
+nav button b{display:block;font-size:19px;margin-bottom:2px}
+nav button.on{color:#fff}
+nav button[data-c="config"].on{border-top-color:#00f2fe;background:linear-gradient(#00f2fe22,transparent)}
+nav button[data-c="users"].on{border-top-color:#38ef7d;background:linear-gradient(#38ef7d22,transparent)}
+nav button[data-c="features"].on{border-top-color:#f5af19;background:linear-gradient(#f5af1922,transparent)}
+nav button[data-c="out"]{color:#ff6b6b}
+#login{position:fixed;inset:0;background:linear-gradient(160deg,#0f0c29,#1d1650 50%,#24143a);z-index:20;display:flex;align-items:center;padding:20px}
+#login .card{width:100%;max-width:380px;margin:0 auto}
+.toast{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--g-cyan);color:#06222e;
+  padding:9px 18px;border-radius:30px;font-weight:800;font-size:13px;z-index:30;max-width:90%}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="card">
+    <h2>🔐 Admin Login</h2>
+    <div class="fg"><label>Email</label><input type="email" id="l_email" autocomplete="username"></div>
+    <div class="fg"><label>Password</label><input type="password" id="l_pass" autocomplete="current-password"></div>
+    <button class="btn" onclick="doLogin()">LOGIN</button>
+    <div id="l_status" class="st"></div>
+  </div>
+</div>
+
+<div class="top">
+  <h1>🔥 SANJEEV X MODZ - ADMIN</h1>
+  <div id="state">Firebase: not connected</div>
+</div>
+
+<!-- CONFIG -->
+<div id="tab-config" class="sec on">
+  <div class="card">
+    <h2>App Settings</h2>
+    <div class="fg"><label>App Name</label><div class="row"><input id="app_name" placeholder="SANJEEV X MODZ"><button class="mini cp" onclick="cp('app_name')">Copy</button><button class="mini ps" onclick="ps('app_name')">Paste</button></div></div>
+    <div class="fg"><label>Welcome Text (home screen pe dikhega)</label><div class="row"><input id="welcome_subtitle" placeholder="Welcome Sanjeev X Mod"><button class="mini cp" onclick="cp('welcome_subtitle')">Copy</button><button class="mini ps" onclick="ps('welcome_subtitle')">Paste</button></div></div>
+    <div class="fg"><label>Footer Text (login ke neeche)</label><input id="footer_text" placeholder="POWERED BY ..."></div>
+
+    <div class="fg">
+      <label>Logo</label>
+      <div class="logo-box">
+        <div id="logo_ph" class="logo-ph">🖼️</div>
+        <img id="logo_prev" alt="logo">
+        <div style="flex:1">
+          <!-- ✅ FIX: accept और capture जोड़ दिया ताकि गैलरी और कैमरा दोनों ओपन हो सकें -->
+          <div class="upl">📷 Gallery/Camera se Logo Upload<input type="file" id="logo_file" accept="image/*" capture="environment"></div>
+          <button class="btn org" style="padding:9px;font-size:12px" onclick="removeLogo()">✖ Logo Hatao</button>
+        </div>
+      </div>
+      <div class="row"><input id="logo_url" placeholder="ya image link paste karo (optional)"><button class="mini ps" onclick="ps('logo_url')">Paste</button></div>
+      <div class="hint">Photo choose karte hi chhoti karke ready ho jayegi. Phir niche 🚀 Save Config dabao. Gallery na khule to is page ko Chrome browser me kholo.</div>
+    </div>
+
+    <div class="fg"><label>Theme Color</label><input type="color" id="theme_color" value="#FF0000"></div>
+    <div class="fg"><label>Telegram Link</label><div class="row"><input id="telegram_url" placeholder="https://t.me/..."><button class="mini cp" onclick="cp('telegram_url')">Copy</button><button class="mini ps" onclick="ps('telegram_url')">Paste</button></div></div>
+    <div class="fg"><label>Login Video URL (MP4)</label><div class="row"><input id="video_url"><button class="mini cp" onclick="cp('video_url')">Copy</button><button class="mini ps" onclick="ps('video_url')">Paste</button></div></div>
+  </div>
+  <div class="card">
+    <h2>Maintenance &amp; Update</h2>
+    <div class="sw"><span>🛠️ Maintenance Mode</span><label class="tg"><input type="checkbox" id="maintenance"><span></span></label></div>
+    <div class="fg"><label>Maintenance Message</label><input id="message"></div>
+    <div class="fg"><label>Version Code</label><input type="number" id="version_code" inputmode="numeric"></div>
+    <div class="fg"><label>APK Download URL</label><div class="row"><input id="apk_url"><button class="mini cp" onclick="cp('apk_url')">Copy</button><button class="mini ps" onclick="ps('apk_url')">Paste</button></div></div>
+    <div class="fg"><label>Update Changelog</label><input id="changelog"></div>
+  </div>
+  <div class="card">
+    <h2>Online HTML (panel me)</h2>
+    <div class="sw"><span>Show in panel</span><label class="tg"><input type="checkbox" id="onlineEnabled"><span></span></label></div>
+    <div class="fg"><label>Title</label><input id="onlineTitle"></div>
+    <div class="fg"><label>HTML</label><textarea id="onlineHtml"></textarea></div>
+  </div>
+  <button class="btn" onclick="saveConfig()">🚀 Save Config</button>
+  <div id="config-status" class="st"></div>
+</div>
+
+<!-- USERS -->
+<div id="tab-users" class="sec">
+  <div class="card">
+    <h2 id="uf-title">Add New User</h2>
+    <input type="hidden" id="old_name">
+    <div class="fg"><label>Username</label><div class="row"><input id="u_name" autocapitalize="none"><button class="mini ps" onclick="ps('u_name')">Paste</button></div></div>
+    <div class="fg"><label>Password</label><div class="row"><input id="u_pass"><button class="mini ps" onclick="ps('u_pass')">Paste</button></div></div>
+
+    <div class="fg">
+      <label>⏳ Kitne din ke liye (Validity)</label>
+      <div class="chips">
+        <button class="chip c1" onclick="setDays(1)">1 Day</button>
+        <button class="chip c2" onclick="setDays(7)">7 Days</button>
+        <button class="chip c3" onclick="setDays(15)">15 Days</button>
+        <button class="chip c5" onclick="setDays(30)">30 Days</button>
+        <button class="chip c6" onclick="setDays(90)">90 Days</button>
+      </div>
+      <input type="number" id="u_days" inputmode="numeric" placeholder="Din likho (jaise 7)" oninput="updExp()">
+      <div class="sw" style="margin:9px 0 0"><span>♾️ Unlimited Days</span><label class="tg"><input type="checkbox" id="u_unlim_days" onchange="updExp()"><span></span></label></div>
+      <div class="hint" id="exp_hint"></div>
+    </div>
+
+    <div class="fg">
+      <label>📱 Kitne Device ke liye</label>
+      <div class="chips">
+        <button class="chip c1" onclick="setDev(1)">1</button>
+        <button class="chip c2" onclick="setDev(2)">2</button>
+        <button class="chip c3" onclick="setDev(3)">3</button>
+        <button class="chip c5" onclick="setDev(5)">5</button>
+        <button class="chip c4" onclick="setDev(10)">10</button>
+      </div>
+      <input type="number" id="u_dev" inputmode="numeric" placeholder="Device number likho (jaise 2)">
+      <div class="sw" style="margin:9px 0 0"><span>♾️ Unlimited Devices</span><label class="tg"><input type="checkbox" id="u_unlim_dev" onchange="updDev()"><span></span></label></div>
+    </div>
+
+    <div class="sw"><span>🚫 Account Blocked?</span><label class="tg"><input type="checkbox" id="u_block"><span></span></label></div>
+    <button class="btn grn" id="save-user-btn" onclick="saveUser()">💾 Save User</button>
+    <button class="btn red" id="cancel-btn" style="display:none" onclick="resetUser()">Cancel Edit</button>
+    <div id="user-status" class="st"></div>
+  </div>
+  <div class="card"><h2>All Users</h2><div id="user-list"></div></div>
+</div>
+
+<!-- FEATURES -->
+<div id="tab-features" class="sec">
+  <div class="card">
+    <h2>Panel Features</h2>
+    <p style="font-size:12px;color:#b4b9c9;margin-bottom:12px">Yahan add/delete karo, app ke menu me switches ban jayenge.</p>
+    <div id="features-box"></div>
+    <button class="btn grn" onclick="addFeature()">+ Add Feature</button>
+    <button class="btn org" onclick="saveFeatures()">💾 Save Features</button>
+    <div id="feature-status" class="st"></div>
+  </div>
+</div>
+
+<nav>
+  <button class="on" data-c="config" onclick="tab('config',this)"><b>⚙️</b>Config</button>
+  <button data-c="users" onclick="tab('users',this)"><b>👥</b>Users</button>
+  <button data-c="features" onclick="tab('features',this)"><b>🧩</b>Features</button>
+  <button data-c="out" onclick="logout()"><b>🚪</b>Logout</button>
+</nav>
+
+<script>
+// ================= FIREBASE =================
+const DB = "https://rfbjmf-default-rtdb.firebaseio.com";
+const API_KEY = "AIzaSyCqbwJCnwB4CoeCY0R1gpglawIEigz-kC0";
+
+let idToken = "", refreshToken = "", tokenExp = 0;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const badKey = s => /[.$#\[\]\/]/.test(s);
+
+function saveSession(){ try{ localStorage.setItem("adm_rt", refreshToken); }catch(e){} }
+function loadSession(){ try{ return localStorage.getItem("adm_rt") || ""; }catch(e){ return ""; } }
+
+async function signIn(email, pass){
+  const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + API_KEY, {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({ email, password: pass, returnSecureToken: true })
+  });
+  const j = await r.json();
+  if(!r.ok) throw new Error((j.error && j.error.message) || "Login failed");
+  idToken = j.idToken; refreshToken = j.refreshToken; tokenExp = Date.now() + (+j.expiresIn - 60) * 1000;
+  saveSession();
+}
+async function refresh(){
+  if(!refreshToken) throw new Error("Login required");
+  const r = await fetch("https://securetoken.googleapis.com/v1/token?key=" + API_KEY, {
+    method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"},
+    body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(refreshToken)
+  });
+  const j = await r.json();
+  if(!r.ok) throw new Error("Session expire, dobara login karo");
+  idToken = j.id_token; refreshToken = j.refresh_token; tokenExp = Date.now() + (+j.expires_in - 60) * 1000;
+  saveSession();
+}
+async function db(path, method = "GET", body = null){
+  if(Date.now() > tokenExp) await refresh();
+  const r = await fetch(DB + path + ".json?auth=" + encodeURIComponent(idToken), {
+    method, headers: body !== null ? {"Content-Type":"application/json"} : {},
+    body: body !== null ? JSON.stringify(body) : undefined
+  });
+  const t = await r.text();
+  if(!r.ok) throw new Error(r.status === 401 ? "Permission denied (Firebase rules check karo)" : "HTTP " + r.status + " " + t);
+  try { return JSON.parse(t); } catch(e){ return null; }
+}
+
+// ================= LOGIN =================
+async function doLogin(){
+  const e = $("l_email").value.trim(), p = $("l_pass").value;
+  if(!e || !p){ status("l_status","Email/Password daalo","error"); return; }
+  try{ await signIn(e, p); $("login").style.display = "none"; startApp(); }
+  catch(err){ status("l_status","❌ " + err.message,"error"); }
+}
+function logout(){
+  try{ localStorage.removeItem("adm_rt"); }catch(e){}
+  idToken = refreshToken = ""; location.reload();
+}
+async function autoLogin(){
+  refreshToken = loadSession();
+  if(!refreshToken) return;
+  try{ await refresh(); $("login").style.display = "none"; startApp(); }catch(e){}
+}
+function startApp(){
+  $("state").style.color = "#38ef7d";
+  $("state").innerText = "🟢 Firebase Connected (rfbjmf)";
+  loadConfig();
+}
+
+// ================= UI HELPERS =================
+function status(id, msg, type){
+  const el = $(id); el.innerText = msg; el.className = "st " + type;
+  if(type === "success") setTimeout(() => el.className = "st", 3500);
+}
+function toast(m){
+  const t = document.createElement("div"); t.className = "toast"; t.innerText = m;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2000);
+}
+function cp(id){
+  const v = $(id).value;
+  if(navigator.clipboard) navigator.clipboard.writeText(v).then(() => toast("Copied"));
+  else { $(id).select(); document.execCommand("copy"); toast("Copied"); }
+}
+async function ps(id){
+  try{ $(id).value = await navigator.clipboard.readText(); $(id).dispatchEvent(new Event("input")); toast("Pasted"); }
+  catch(e){ toast("Paste fail, manually paste karo"); }
+}
+function tab(name, btn){
+  document.querySelectorAll(".sec").forEach(e => e.classList.remove("on"));
+  document.querySelectorAll("nav button").forEach(e => e.classList.remove("on"));
+  $("tab-" + name).classList.add("on"); btn.classList.add("on");
+  window.scrollTo(0, 0);
+  if(name === "users") loadUsers();
+  if(name === "features") loadFeatures();
+}
+
+// ================= LOGO (gallery upload) =================
+let LOGO = "";
+function setLogo(v){
+  LOGO = v || "";
+  const p = $("logo_prev"), ph = $("logo_ph");
+  if(LOGO){ p.src = LOGO; p.style.display = "block"; ph.style.display = "none"; }
+  else { p.removeAttribute("src"); p.style.display = "none"; ph.style.display = "flex"; }
+}
+function removeLogo(){
+  $("logo_url").value = ""; $("logo_url").placeholder = "ya image link paste karo (optional)";
+  setLogo(""); toast("Logo hata diya, Save Config dabao");
+}
+$("logo_url").addEventListener("input", () => setLogo($("logo_url").value.trim()));
+
+// ✅ FIX: यहाँ handleLogoFile फंक्शन को पूरी तरह से बदल दिया गया है ताकि इमेज अपलोड हो सके
+function handleLogoFile(e){
+  const f = e.target.files && e.target.files[0];
+  if(!f) return;
+  toast("Image load ho rahi hai...");
+  const rd = new FileReader();
+  rd.onerror = () => toast("File padh nahi payi");
+  rd.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      // ✅ इमेज को 256x256 में रीसाइज करके Base64 में कन्वर्ट कर रहे हैं
+      const S = 256, c = document.createElement("canvas");
+      c.width = c.height = S;
+      const x = c.getContext("2d");
+      const r = Math.min(S / img.width, S / img.height), w = img.width * r, h = img.height * r;
+      x.drawImage(img, (S - w) / 2, (S - h) / 2, w, h);
+      
+      let data = c.toDataURL("image/webp", 0.85);
+      if(!data.startsWith("data:image/webp")) data = c.toDataURL("image/png");
+      
+      $("logo_url").value = ""; 
+      $("logo_url").placeholder = "✅ Image selected (Save Config dabao)";
+      setLogo(data);
+      toast("Logo ready ✅ Ab Save Config dabao");
+    };
+    img.onerror = () => toast("Ye image format support nahi hai");
+    img.src = rd.result;
+  };
+  rd.readAsDataURL(f);
+  e.target.value = "";
+}
+$("logo_file").addEventListener("change", handleLogoFile);
+
+// ================= CONFIG =================
+const CFG_TEXT = ["app_name","welcome_subtitle","footer_text","theme_color","telegram_url","video_url","message","apk_url","changelog","onlineTitle","onlineHtml"];
+async function loadConfig(){
+  try{
+    const d = await db("/config");
+    if(!d) return;
+    CFG_TEXT.forEach(k => { if(d[k] !== undefined) $(k).value = d[k]; });
+    const lg = d.logo_url || "";
+    if(lg.startsWith("data:")){ $("logo_url").value = ""; $("logo_url").placeholder = "✅ Uploaded image active"; }
+    else $("logo_url").value = lg;
+    setLogo(lg);
+    $("version_code").value = d.version_code || 1;
+    $("maintenance").checked = !!d.maintenance;
+    $("onlineEnabled").checked = !!d.onlineEnabled;
+  }catch(e){ status("config-status","Error: " + e.message,"error"); }
+}
+async function saveConfig(){
+  const body = {};
+  CFG_TEXT.forEach(k => body[k] = $(k).value);
+  body.logo_url = LOGO;
+  body.version_code = parseInt($("version_code").value) || 1;
+  body.maintenance = $("maintenance").checked;
+  body.onlineEnabled = $("onlineEnabled").checked;
+  try{
+    await db("/config", "PATCH", body);
+    status("config-status","✅ Config Saved! App me 15 sec me update ho jayega","success");
+  }catch(e){ status("config-status","❌ " + e.message,"error"); }
+}
+
+// ================= USERS =================
+let USERS = {};
+const DAY = 86400000;
+function addDays(n){
+  const d = new Date(); d.setDate(d.getDate() + n);
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function daysLeft(exp){ return Math.ceil((new Date(exp + "T23:59:59") - new Date()) / DAY); }
+function setDays(n){ $("u_unlim_days").checked = false; $("u_days").value = n; updExp(); }
+function setDev(n){ $("u_unlim_dev").checked = false; $("u_dev").value = n; updDev(); }
+function updExp(){
+  const un = $("u_unlim_days").checked;
+  $("u_days").disabled = un;
+  const n = parseInt($("u_days").value);
+  $("exp_hint").innerText = un ? "♾️ Kabhi expire nahi hoga" : (n > 0 ? "📅 Expiry date: " + addDays(n) : "");
+}
+function updDev(){ $("u_dev").disabled = $("u_unlim_dev").checked; }
+
+async function loadUsers(){
+  const box = $("user-list"); box.innerHTML = "<p style='color:#a0a5b1'>Loading...</p>";
+  try{
+    USERS = (await db("/users")) || {};
+    const names = Object.keys(USERS);
+    if(!names.length){ box.innerHTML = "<p style='color:#a0a5b1'>No users found.</p>"; return; }
+    box.innerHTML = "";
+    names.forEach(n => {
+      const u = USERS[n] || {};
+      let expTxt = "♾️ Unlimited", expCol = "#38ef7d";
+      if(u.expiry){
+        const l = daysLeft(u.expiry);
+        if(l < 0){ expTxt = u.expiry + " (Expired)"; expCol = "#ff6b6b"; }
+        else { expTxt = u.expiry + " (" + l + " din baki)"; expCol = l <= 2 ? "#f5af19" : "#38ef7d"; }
+      }
+      const devs = u.devices ? Object.values(u.devices) : [];
+      const used = devs.length;
+      const unl = u.devices_unlimited || u.max_devices === undefined;
+      const maxTxt = unl ? "Unlimited" : u.max_devices;
+      const models = devs.map(x => x && x.m ? x.m : "device").join(", ");
+      const d = document.createElement("div"); d.className = "user";
+      d.innerHTML = `<h4>${esc(n)}</h4>
+        <p>Pass: <b>${esc(u.password || "")}</b></p>
+        <p>Expiry: <span style="color:${expCol}">${esc(expTxt)}</span></p>
+        <p>Devices: <b>${used} / ${esc(maxTxt)}</b>${models ? " <span style='opacity:.7'>(" + esc(models) + ")</span>" : ""}</p>
+        <p>Status: <span style="color:${u.blocked ? "#ff6b6b" : "#38ef7d"}">${u.blocked ? "BLOCKED" : "ACTIVE"}</span></p>
+        <div class="acts"><button class="sm ed">Edit</button>${used ? '<button class="sm rs">Reset Devices</button>' : ""}<button class="sm dl">Delete</button></div>`;
+      d.querySelector(".ed").onclick = () => editUser(n);
+      const rs = d.querySelector(".rs"); if(rs) rs.onclick = () => resetDevices(n);
+      d.querySelector(".dl").onclick = () => delUser(n);
+      box.appendChild(d);
+    });
+  }catch(e){ box.innerHTML = `<p style="color:#ff6b6b">Error: ${esc(e.message)}</p>`; }
+}
+async function saveUser(){
+  const name = $("u_name").value.trim(), pass = $("u_pass").value.trim();
+  const blocked = $("u_block").checked, old = $("old_name").value;
+  const unD = $("u_unlim_days").checked, days = parseInt($("u_days").value);
+  const unV = $("u_unlim_dev").checked, dev = parseInt($("u_dev").value);
+  if(!name || !pass){ status("user-status","❌ Username aur Password zaroori hai","error"); return; }
+  if(badKey(name)){ status("user-status","❌ Username me . $ # [ ] / nahi chalte","error"); return; }
+  if(!unD && !(days > 0)){ status("user-status","❌ Din likho ya Unlimited Days on karo","error"); return; }
+  if(!unV && !(dev > 0)){ status("user-status","❌ Device number likho ya Unlimited Devices on karo","error"); return; }
+  const body = {
+    password: pass, expiry: unD ? "" : addDays(days), blocked,
+    devices_unlimited: unV, max_devices: unV ? 0 : dev
+  };
+  try{
+    if(old && old !== name){
+      if(USERS[old] && USERS[old].devices) body.devices = USERS[old].devices;
+      await db("/users/" + encodeURIComponent(old), "DELETE");
+    }
+    await db("/users/" + encodeURIComponent(name), "PATCH", body);   // PATCH: registered devices bache rehte hain
+    status("user-status","✅ User Saved!","success");
+    resetUser(); loadUsers();
+  }catch(e){ status("user-status","❌ " + e.message,"error"); }
+}
+function editUser(n){
+  const u = USERS[n]; if(!u) return;
+  $("uf-title").innerText = "Edit: " + n;
+  $("old_name").value = n; $("u_name").value = n; $("u_pass").value = u.password || "";
+  $("u_block").checked = !!u.blocked;
+  if(u.expiry){ $("u_unlim_days").checked = false; $("u_days").value = Math.max(1, daysLeft(u.expiry)); }
+  else { $("u_unlim_days").checked = true; $("u_days").value = ""; }
+  if(u.devices_unlimited || u.max_devices === undefined){ $("u_unlim_dev").checked = true; $("u_dev").value = ""; }
+  else { $("u_unlim_dev").checked = false; $("u_dev").value = u.max_devices; }
+  updExp(); updDev();
+  $("save-user-btn").innerText = "💾 Update User";
+  $("cancel-btn").style.display = "block";
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+async function resetDevices(n){
+  if(!confirm(n + " ke saare devices reset karein?")) return;
+  try{
+    await db("/users/" + encodeURIComponent(n) + "/devices", "DELETE");
+    status("user-status","🔄 Devices reset ho gaye","success"); loadUsers();
+  }catch(e){ status("user-status","❌ " + e.message,"error"); }
+}
+async function delUser(n){
+  if(!confirm("Delete user: " + n + " ?")) return;
+  try{
+    await db("/users/" + encodeURIComponent(n), "DELETE");
+    status("user-status","🗑️ Deleted","success"); loadUsers(); resetUser();
+  }catch(e){ status("user-status","❌ " + e.message,"error"); }
+}
+function resetUser(){
+  $("uf-title").innerText = "Add New User";
+  ["old_name","u_name","u_pass","u_days","u_dev"].forEach(i => $(i).value = "");
+  $("u_block").checked = false; $("u_unlim_days").checked = false; $("u_unlim_dev").checked = false;
+  updExp(); updDev();
+  $("save-user-btn").innerText = "💾 Save User";
+  $("cancel-btn").style.display = "none";
+}
+
+// ================= FEATURES =================
+async function loadFeatures(){
+  const box = $("features-box"); box.innerHTML = "<p style='color:#a0a5b1'>Loading...</p>";
+  try{
+    let d = await db("/features");
+    box.innerHTML = "";
+    if(Array.isArray(d)){ const o = {}; d.forEach((f,i) => { if(f) o["f" + i] = f; }); d = o; }
+    if(d && Object.keys(d).length){
+      Object.keys(d).forEach(k => addFeature(d[k].name, d[k].desc_text, d[k].key_name, k));
+    }else{
+      addFeature("Aimbot Nike","Choose Aimbot Lite","aim_nike");
+      addFeature("Aimbot Lite","Apply In Every Game","aim_lite");
+      addFeature("Aimbot Extnel","Phone Auto Aim","aim_extnel");
+    }
+  }catch(e){ box.innerHTML = `<p style="color:#ff6b6b">Error: ${esc(e.message)}</p>`; }
+}
+function addFeature(name = "", desc = "", key = "", dbKey = ""){
+  if(typeof name !== "string") name = "";
+  const d = document.createElement("div"); d.className = "frow";
+  d.dataset.k = dbKey || "f" + Date.now() + Math.floor(Math.random() * 100);
+  d.innerHTML = `<input class="f-n" placeholder="Feature Name" value="${esc(name)}">
+    <input class="f-d" placeholder="Description" value="${esc(desc)}">
+    <input class="f-k" placeholder="Key (aim_nike)" value="${esc(key)}">
+    <button class="x">Delete</button>`;
+  d.querySelector(".x").onclick = () => d.remove();
+  $("features-box").appendChild(d);
+}
+async function saveFeatures(){
+  const out = {};
+  document.querySelectorAll(".frow").forEach(r => {
+    const n = r.querySelector(".f-n").value.trim(), k = r.querySelector(".f-k").value.trim();
+    if(n && k) out[r.dataset.k] = { name: n, desc_text: r.querySelector(".f-d").value.trim(), key_name: k };
+  });
+  try{
+    await db("/features", "PUT", out);
+    status("feature-status","✅ Features Updated!","success");
+  }catch(e){ status("feature-status","❌ " + e.message,"error"); }
+}
+
+window.onload = autoLogin;
+</script>
+</body>
+</html>
